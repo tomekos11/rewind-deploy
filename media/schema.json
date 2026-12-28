@@ -1,0 +1,107 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": [
+    "servers"
+  ],
+  "properties": {
+    "servers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "protocol",
+          "host",
+          "username",
+          "remotePath"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Shown in the status bar and in the history."
+          },
+          "protocol": {
+            "type": "string",
+            "description": "SFTP is the safest choice. Plain FTP sends the password unencrypted.",
+            "enum": [
+              "sftp",
+              "ftps",
+              "ftp"
+            ]
+          },
+          "host": {
+            "type": "string",
+            "description": "Server address without a protocol."
+          },
+          "port": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535,
+            "description": "Defaults to 22 for SFTP and 21 for FTP."
+          },
+          "username": {
+            "type": "string",
+            "description": "The password is not stored here. You will be asked for it once."
+          },
+          "remotePath": {
+            "type": "string",
+            "description": "Folder on the server that matches your project.",
+            "pattern": "^/"
+          },
+          "localPath": {
+            "type": "string",
+            "description": "Folder of the project that is deployed, for example \"dist\". Defaults to the whole project."
+          },
+          "auth": {
+            "type": "string",
+            "description": "How to log in over SFTP.",
+            "enum": [
+              "password",
+              "key",
+              "agent"
+            ]
+          },
+          "privateKeyPath": {
+            "type": "string",
+            "description": "Path to the private key, for example ~/.ssh/id_ed25519."
+          },
+          "uploadOnSave": {
+            "type": "boolean",
+            "description": "Upload a file each time you save it."
+          },
+          "protected": {
+            "type": "boolean",
+            "description": "Ask before every change and never upload on save."
+          },
+          "ignore": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Files that are never uploaded or downloaded, written as in .gitignore."
+          },
+          "url": {
+            "type": "string",
+            "description": "Address of the site. Rewind Deploy Pro opens it after each deploy and rolls back if it broke.",
+            "pattern": "^https?://"
+          },
+          "checks": {
+            "type": "array",
+            "maxItems": 5,
+            "items": {
+              "type": "string",
+              "pattern": "^/"
+            },
+            "description": "Pages to check, for example [\"/\", \"/cart\"]. Used by Rewind Deploy Pro."
+          },
+          "allowInvalidCertificate": {
+            "type": "boolean",
+            "description": "FTPS only: accept a certificate that does not match the address. Somebody could then pretend to be your server."
+          }
+        }
+      }
+    }
+  }
+}
