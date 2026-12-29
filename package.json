@@ -3,7 +3,7 @@
   "displayName": "Rewind Deploy: SFTP/FTP with Undo",
   "version": "1.0.0",
   "type": "module",
-  "publisher": "ts-digital-workshop",
+  "publisher": "TSDigitalWorkshop",
   "description": "Upload to your server over SFTP, FTP or FTPS and undo it with one click. Every file is backed up before it changes, passwords stay in the system keychain.",
   "license": "MIT",
   "pricing": "Free",
